@@ -1,0 +1,35 @@
+# Python virtual environment
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# VS Code
+.vscode/
+
+# Dataset lớn
+dataset/raw/*
+dataset/processed/*
+dataset/sample/*
+
+# Cho phép giữ thư mục rỗng nếu cần
+!dataset/raw/.gitkeep
+!dataset/processed/.gitkeep
+!dataset/sample/.gitkeep
+
+# Model có thể rất nặng
+models/*.pkl
+
+# Log realtime
+results/logs/*
+
+# File hệ thống
+.DS_Store
+Thumbs.db
+
+# Jupyter
+.ipynb_checkpoints/

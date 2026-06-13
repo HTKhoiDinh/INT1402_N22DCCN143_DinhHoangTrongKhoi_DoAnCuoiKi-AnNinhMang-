@@ -1,0 +1,2 @@
+model,accuracy,precision,recall,f1_score,total_test_samples,total_inference_time_sec,avg_inference_latency_ms
+logistic_regression,0.92845,0.9067177166724678,0.9551666666666667,0.9303118354625587,60000,0.004344299988588318,7.24049998098053e-05
