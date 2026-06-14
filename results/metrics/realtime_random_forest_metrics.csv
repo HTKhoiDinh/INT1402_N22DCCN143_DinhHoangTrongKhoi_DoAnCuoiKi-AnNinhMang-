@@ -1,0 +1,2 @@
+model,accuracy,precision,recall,f1_score,total_test_samples,total_inference_time_sec,avg_inference_latency_ms
+realtime_random_forest,0.9970333333333333,0.997331732372757,0.9967333333333334,0.9970324430662532,60000,0.30376520002027974,0.005062753333671329

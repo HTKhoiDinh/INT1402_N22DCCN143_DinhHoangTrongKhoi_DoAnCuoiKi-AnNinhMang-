@@ -22,12 +22,15 @@ def main():
         choices=[
             "preprocess",
             "train",
+            "train-realtime",
             "benchmark",
             "plot",
             "list-interfaces",
             "capture",
             "live",
-            "dashboard"
+            "enterprise",
+            "demo-alerts",
+            "dashboard",
         ],
         help="Chế độ chạy hệ thống"
     )
@@ -80,6 +83,34 @@ def main():
         help="Kích thước queue buffer"
     )
 
+    parser.add_argument(
+        "--packet-queue-size",
+        type=int,
+        default=10000,
+        help="Kích thước packet queue cho enterprise monitor"
+    )
+
+    parser.add_argument(
+        "--flow-queue-size",
+        type=int,
+        default=5000,
+        help="Kích thước flow queue cho enterprise monitor"
+    )
+
+    parser.add_argument(
+        "--flow-timeout",
+        type=float,
+        default=2.0,
+        help="Flow timeout tính bằng giây"
+    )
+
+    parser.add_argument(
+        "--min-packets",
+        type=int,
+        default=1,
+        help="Số packet tối thiểu để xuất flow"
+    )
+
     args = parser.parse_args()
 
     if args.mode == "preprocess":
@@ -94,6 +125,13 @@ def main():
             sys.executable,
             "-m",
             "src.training.train_model"
+        ])
+
+    elif args.mode == "train-realtime":
+        run_command([
+            sys.executable,
+            "-m",
+            "src.training.train_realtime_model"
         ])
 
     elif args.mode == "benchmark":
@@ -159,8 +197,43 @@ def main():
             str(args.queue_size)
         ])
 
+    elif args.mode == "enterprise":
+        if not args.interface:
+            raise ValueError("Bạn cần truyền --interface để chạy enterprise monitor")
+
+        run_command([
+            sys.executable,
+            "-m",
+            "src.pipeline.enterprise_monitor",
+            "--interface",
+            args.interface,
+            "--count",
+            str(args.count),
+            "--workers",
+            str(args.workers),
+            "--batch-size",
+            str(args.batch_size),
+            "--packet-queue-size",
+            str(args.packet_queue_size),
+            "--flow-queue-size",
+            str(args.flow_queue_size),
+            "--flow-timeout",
+            str(args.flow_timeout),
+            "--min-packets",
+            str(args.min_packets)
+        ])
+
+    elif args.mode == "demo-alerts":
+        run_command([
+            sys.executable,
+            "-m",
+            "src.testing.generate_demo_alerts"
+        ])
+
     elif args.mode == "dashboard":
         run_command([
+            sys.executable,
+            "-m",
             "streamlit",
             "run",
             "src/dashboard/app.py"

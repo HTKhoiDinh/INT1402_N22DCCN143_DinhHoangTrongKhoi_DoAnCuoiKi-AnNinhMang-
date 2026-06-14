@@ -1,35 +1,107 @@
-# Python virtual environment
+# ============================================================
+# Virtual environment
+# ============================================================
+
 venv/
 .venv/
+env/
 
+
+# ============================================================
 # Python cache
+# ============================================================
+
 __pycache__/
 *.pyc
 *.pyo
 *.pyd
+*.py[cod]
+*$py.class
 
-# VS Code
+
+# ============================================================
+# IDE / Editor
+# ============================================================
+
 .vscode/
+.idea/
 
-# Dataset lớn
+
+# ============================================================
+# OS files
+# ============================================================
+
+.DS_Store
+Thumbs.db
+desktop.ini
+
+
+# ============================================================
+# Dataset files - large files should not be pushed to GitHub
+# ============================================================
+
 dataset/raw/*
 dataset/processed/*
 dataset/sample/*
 
-# Cho phép giữ thư mục rỗng nếu cần
 !dataset/raw/.gitkeep
 !dataset/processed/.gitkeep
 !dataset/sample/.gitkeep
 
-# Model có thể rất nặng
+
+# ============================================================
+# Model files
+# Model .pkl files are generated after training
+# ============================================================
+
 models/*.pkl
 
-# Log realtime
+# Keep selected feature json files because they are lightweight and useful
+!models/selected_features.json
+!models/realtime_selected_features.json
+!models/.gitkeep
+
+
+# ============================================================
+# Runtime logs
+# ============================================================
+
 results/logs/*
+!results/logs/.gitkeep
 
-# File hệ thống
-.DS_Store
-Thumbs.db
 
+# ============================================================
+# Generated result files
+# Có thể giữ charts/metrics nếu muốn đưa kết quả vào repo.
+# Nếu muốn repo nhẹ hơn, có thể bỏ comment các dòng bên dưới.
+# ============================================================
+
+# results/charts/*
+# results/metrics/*
+
+!results/charts/.gitkeep
+!results/metrics/.gitkeep
+!results/reports/.gitkeep
+
+
+# ============================================================
+# Temporary files
+# ============================================================
+
+*.tmp
+*.temp
+*.log
+
+
+# ============================================================
 # Jupyter
+# ============================================================
+
 .ipynb_checkpoints/
+
+
+# ============================================================
+# Streamlit
+# ============================================================
+
+.streamlit/
